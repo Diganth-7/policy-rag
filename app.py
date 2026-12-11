@@ -21,8 +21,68 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("Policy Q&A System")
-st.caption("Citation-grounded document question answering")
+st.markdown("""
+<style>
+    .stApp {
+        background: #0B1120;
+        color: #E5E7EB;
+    }
+    [data-testid="stSidebar"] {
+        background: #111827;
+        border-right: 1px solid #263449;
+    }
+    .block-container {
+        max-width: 1150px;
+        padding-top: 2rem;
+    }
+    h1 {
+        color: #F8FAFC !important;
+        font-weight: 750 !important;
+        letter-spacing: -1px;
+    }
+    h2, h3 { color: #E2E8F0 !important; }
+    .stButton > button {
+        background: #2563EB;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        font-weight: 600;
+        min-height: 42px;
+    }
+    .stButton > button:hover {
+        background: #1D4ED8;
+        color: white;
+    }
+    [data-testid="stChatInput"] {
+        border: 1px solid #334155;
+        border-radius: 14px;
+    }
+    [data-testid="stExpander"] {
+        background: #111827;
+        border: 1px solid #263449;
+        border-radius: 12px;
+    }
+    [data-testid="stFileUploader"] {
+        background: #172033;
+        border-radius: 12px;
+        padding: 10px;
+    }
+    [data-testid="stAlert"] { border-radius: 10px; }
+    hr { border-color: #263449; }
+</style>
+""", unsafe_allow_html=True)
+
+st.title("Document Intelligence")
+st.caption("Your AI-powered workspace for exploring policy documents.")
+st.divider()
+
+col1, col2 = st.columns(2)
+with col1:
+    st.markdown("**DOCUMENT SEARCH**")
+    st.caption("Find information across your uploaded PDFs.")
+with col2:
+    st.markdown("**SOURCE-GROUNDED ANSWERS**")
+    st.caption("Every response comes with supporting passages.")
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
@@ -254,6 +314,11 @@ ANSWER:
 # FRONTEND
 # ==================================
 
+st.sidebar.title("Document Workspace")
+st.sidebar.caption("Manage your knowledge base")
+st.sidebar.divider()
+st.sidebar.markdown("### Upload documents")
+
 uploaded_files = st.sidebar.file_uploader(
     "Upload policy PDFs",
     type=["pdf"],
@@ -300,7 +365,8 @@ if st.sidebar.button(
 
 if "index" in st.session_state:
 
-    st.subheader("Ask a question")
+    st.subheader("Ask your documents")
+    st.caption("Ask questions in natural language. I'll find the relevant passages.")
 
     question = st.chat_input(
         "Ask something about your documents..."
@@ -349,8 +415,8 @@ if "index" in st.session_state:
 
             else:
 
-                 st.markdown("**Answer:**")
-                 st.write(item["answer"])
+                 st.markdown("#### Answer")
+                 st.markdown(item["answer"])
 
             with st.expander("View source passages"):
 
